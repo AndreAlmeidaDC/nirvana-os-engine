@@ -5,8 +5,9 @@ import { createRequire } from "node:module";
 import { backupConfig } from "./config-backup.ts";
 
 const requireCjs = createRequire(import.meta.url);
-// The one home every dependency lives in (AGENTS.md "Dependencies").
-const NIRVANA_HOME = process.env.NIRVANA_HOME || require("node:os").homedir() + "/.nirvana";
+// The one home every dependency lives in (AGENTS.md "Dependencies"):
+// <NIRVANA_HOME|HOME>/.nirvana, as in project-root.js globalStoreDir.
+const NIRVANA_HOME = path.join(process.env.NIRVANA_HOME || require("node:os").homedir(), ".nirvana");
 type YamlDocument = any;
 type PublishOptions = {
   afterTemporaryWrite?: (temporary: string) => void;

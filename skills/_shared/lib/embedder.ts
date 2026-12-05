@@ -160,7 +160,7 @@ export function requestedBackend(): string {
     const { readFileSync } = require("node:fs") as typeof import("node:fs");
     const { join } = require("node:path") as typeof import("node:path");
     const { homedir } = require("node:os") as typeof import("node:os");
-    const base = process.env.NIRVANA_HOME || join(homedir(), ".nirvana");
+    const base = join(process.env.NIRVANA_HOME || homedir(), ".nirvana");
     return readFileSync(join(base, "embedder-backend.txt"), "utf8").trim().toLowerCase();
   } catch { return ""; }
 }

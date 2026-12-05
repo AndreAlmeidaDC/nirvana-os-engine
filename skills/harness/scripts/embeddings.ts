@@ -22,7 +22,8 @@ import { requestedBackend, neuralEmbedderAvailable, resolveEmbedder } from "../l
 import { setRoutingDense } from "../lib/harness-config.ts";
 import { describeSettingSource, resolveSetting } from "../../_shared/lib/settings.ts";
 
-const NIRVANA_HOME = process.env.NIRVANA_HOME || path.join(os.homedir(), ".nirvana");
+// The store is <NIRVANA_HOME|HOME>/.nirvana, as in project-root.js globalStoreDir.
+const NIRVANA_HOME = path.join(process.env.NIRVANA_HOME || os.homedir(), ".nirvana");
 const BACKEND_FILE = path.join(NIRVANA_HOME, "embedder-backend.txt");
 const CACHE_DIR = path.join(NIRVANA_HOME, "cache");
 const PKG = "@huggingface/transformers";

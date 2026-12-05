@@ -6,6 +6,10 @@ All notable changes to the Nirvana-OS engine. Versions map to GitHub releases
 (`nirvana-os-engine`); each release ships the full engine tarball that the
 one-line installers and pack setups consume.
 
+## Unreleased
+
+- **The embedder settings, the dense-routing cache and the Hermes config helper find the store under `NIRVANA_HOME`.** The engine keeps its store in `<NIRVANA_HOME|HOME>/.nirvana` (`globalStoreDir`), but four readers took `NIRVANA_HOME` as the store itself: `embedder.ts` and `nrv embeddings` read and wrote `embedder-backend.txt`, `dense-index.ts` cached vectors, and `hermes-config.ts` looked for the `yaml` library one level too high. On a host that sets `NIRVANA_HOME` (the Hermes runtime sets it to its home folder) `nrv embeddings enable` had no effect on routing and the dense cache landed beside `.nirvana`. Without `NIRVANA_HOME` nothing changes.
+
 ## 0.19.11 — 2026-12-04
 
 `nrv activate` no longer reports a failure for a tool no shell can install, and a squad's hooks run where the squad is.

@@ -20,8 +20,8 @@ interface Doc { id: string; text: string; }
 interface DenseIndex { hash: string; model: string; vecs: Map<string, Float32Array>; }
 
 function cacheDir(): string {
-  const base = process.env.NIRVANA_HOME || path.join(os.homedir(), ".nirvana");
-  return path.join(base, "cache");
+  // The store is <NIRVANA_HOME|HOME>/.nirvana, as in project-root.js globalStoreDir.
+  return path.join(process.env.NIRVANA_HOME || os.homedir(), ".nirvana", "cache");
 }
 
 function docsHash(docs: Doc[], model: string): string {
